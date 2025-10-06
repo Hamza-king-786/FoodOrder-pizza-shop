@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FoodOrder pizza shop make by hamza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="page active">
+        <div class="auth-bg flex items-center justify-center p-4">
+            <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-8 fade-in">
+                <div class="text-center mb-8">
+                    <div class="text-orange-500 text-4xl font-bold mb-2">FoodOrder</div>
+                    <p class="text-gray-600">Sign in to your account</p>
+                </div>
+                
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" id="loginEmail" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" placeholder="user@gmail.com">
+                        <span class="error-message hidden" id="loginEmailError"></span>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2">Password</label>
+                        <div class="relative">
+                            <input type="password" id="loginPassword" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" placeholder="••••••••">
+                            <button type="button" onclick="togglePassword('loginPassword')" class="absolute right-3 top-2.5 text-gray-500">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message hidden" id="loginPasswordError"></span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between mb-6">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-2">
+                            <span class="text-sm">Remember me</span>
+                        </label>
+                        <a href="#" onclick="navigateTo('forgotPassword')" class="text-sm text-orange-500 hover:text-orange-600">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition duration-200">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">Don't have an account? 
+                        <a href="#" onclick="navigateTo('register')" class="text-orange-500 hover:text-orange-600 font-medium">Sign up</a>
+                    </p>
+                </div>
+                
+                <div class="mt-6">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 grid grid-cols-2 gap-3">
+                        <button class="flex justify-center items-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                            <i class="fab fa-google text-red-500 mr-2"></i>
+                            Google
+                        </button>
+                        <button class="flex justify-center items-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                            <i class="fab fa-facebook text-blue-600 mr-2"></i>
+                            Facebook
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTER PAGE -->
+    <div id="registerPage" class="page">
+        <div class="auth-bg flex items-center justify-center p-4">
+            <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-8 fade-in">
+                <div class="text-center mb-8">
+                    <div class="text-orange-500 text-4xl font-bold mb-2">FoodOrder</div>
+                    <p class="text-gray-600">Create your account</p>
+                </div>
+                
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">First Name</label>
+                            <input type="text" id="firstName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" placeholder="First Name">
+                            <span class="error-message hidden" id="firstNameError"></span>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Last Name</label>
+                            <input type="text" id="lastName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" placeholder="Last Name">
+                            <span class="error-message hidden" id="lastNameError"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" id="registerEmail" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" placeholder="user@gmail.com">
+                        <span class="error-message hidden" id="registerEmailError"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Phone</label>
+                        <input type="tel" id="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" placeholder="+923000000000">
+                        <span class="error-message hidden" id="phoneError"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Password</label>
+                        <div class="relative">
+                            <input type="password" id="registerPassword" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" placeholder="••••••••">
+                            <button type="button" onclick="togglePassword('registerPassword')" class="absolute right-3 top-2.5 text-gray-500">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message hidden" id="registerPasswordError"></span>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2">Confirm Password</label>
+                        <div class="relative">
+                            <input type="password" id="confirmPassword" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" placeholder="••••••••">
+                            <button type="button" onclick="togglePassword('confirmPassword')" class="absolute right-3 top-2.5 text-gray-500">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message hidden" id="confirmPasswordError"></span>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="flex items-center">
+                            <input type="checkbox" required class="mr-2">
+                            <span class="text-sm">I agree to the <a href="#" class="text-orange-500 hover:text-orange-600">Terms and Conditions</a></span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition duration-200">
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">Already have an account? 
+                        <a href="#" onclick="navigateTo('login')" class="text-orange-500 hover:text-orange-600 font-medium">Sign in</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORGOT PASSWORD PAGE -->
+    <div id="forgotPasswordPage" class="page">
+        <div class="auth-bg flex items-center justify-center p-4">
+            <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-8 fade-in">
+                <div class="text-center mb-8">
+                    <div class="text-orange-500 text-4xl font-bold mb-2">FoodOrder</div>
+                    <p class="text-gray-600">Reset your password</p>
+                </div>
+                
+                <form id="forgotPasswordForm" onsubmit="handleForgotPassword(event)">
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" id="forgotEmail" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" placeholder="user@gmail.com">
+                        <span class="error-message hidden" id="forgotEmailError"></span>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition duration-200">
+                        Send Reset Link
+                    </button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <a href="#" onclick="navigateTo('login')" class="text-orange-500 hover:text-orange-600">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenuOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+    
+    <!-- Mobile Sidebar Menu -->
+    <div id="mobileMenu" class="mobile-menu closed fixed left-0 top-0 h-full w-80 max-w-[85%] bg-white shadow-xl z-50 lg:hidden">
+        <div class="p-4 border-b">
+            <div class="flex justify-between items-center">
+                <div class="text-orange-500 text-xl sm:text-2xl font-bold">FoodOrder</div>
+                <button id="closeMobileMenu" class="text-gray-500 hover:text-gray-700 p-2">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="p-4 overflow-y-auto h-[calc(100%-80px)]">
+            <div class="mb-6">
+                <h3 class="text-base sm:text-lg font-semibold mb-3">Hello <span id="mobileUserName">user name</span></h3>
+                <div class="relative">
+                    <input type="text" placeholder="Search for food..." class="w-full px-3 py-2 pl-9 pr-3 rounded-lg border border-gray-300 focus:outline-none focus:border-orange-500 text-sm">
+                    <i class="fas fa-search absolute left-3 top-2.5 text-gray-400 text-sm"></i>
+                </div>
+            </div>
+            
+            <nav class="space-y-1">
+                <a href="#" onclick="navigateTo('home')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 transition">
+                    <i class="fas fa-home text-orange-500 w-5"></i>
+                    <span class="text-sm">Home</span>
+                </a>
+                <a href="#" onclick="navigateTo('menu')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 transition">
+                    <i class="fas fa-utensils text-orange-500 w-5"></i>
+                    <span class="text-sm">Menu</span>
+                </a>
+                <a href="#" onclick="navigateTo('favorites')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 transition">
+                    <i class="fas fa-heart text-orange-500 w-5"></i>
+                    <span class="text-sm">Favorites</span>
+                    <span id="mobileFavoriteCount" class="ml-auto bg-orange-500 text-white text-xs px-2 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+                </a>
+                <a href="#" onclick="navigateTo('deals')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 transition">
+                    <i class="fas fa-tag text-orange-500 w-5"></i>
+                    <span class="text-sm">Deals</span>
+                </a>
+                <a href="#" onclick="navigateTo('locations')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 transition">
+                    <i class="fas fa-store text-orange-500 w-5"></i>
+                    <span class="text-sm">Locations</span>
+                </a>
+                <a href="#" onclick="navigateTo('orders')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 transition">
+                    <i class="fas fa-receipt text-orange-500 w-5"></i>
+                    <span class="text-sm">My Orders</span>
+                </a>
+                <a href="#" onclick="navigateTo('profile')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 transition">
+                    <i class="fas fa-user text-orange-500 w-5"></i>
+                    <span class="text-sm">Profile</span>
+                </a>
+                <a href="#" onclick="navigateTo('settings')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 transition">
+                    <i class="fas fa-cog text-orange-500 w-5"></i>
+                    <span class="text-sm">Settings</span>
+                </a>
+                <a href="#" onclick="navigateTo('about')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 transition">
+                    <i class="fas fa-info-circle text-orange-500 w-5"></i>
+                    <span class="text-sm">About</span>
+                </a>
+            </nav>
+            
+            <div class="mt-8 pt-8 border-t">
+                <button onclick="logout()" class="w-full flex items-center justify-center space-x-2 px-4 py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-lg transition text-sm">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Desktop Navbar -->
+    <nav id="mainNavbar" class="hidden lg:block bg-white shadow-sm border-b border-gray-200 sticky top-0 z-30">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo and Brand -->
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center space-x-3">
+                        <div class="text-orange-500 text-2xl font-bold">FoodOrder</div>
+                    </div>
+                    
+                    <!-- Main Navigation -->
+                    <div class="hidden xl:flex items-center space-x-6">
+                        <a href="#" onclick="navigateTo('home')" class="text-gray-700 hover:text-orange-500 font-medium transition flex items-center space-x-2">
+                            <i class="fas fa-home text-sm"></i>
+                            <span>Home</span>
+                        </a>
+                        
+                        <a href="#" onclick="navigateTo('menu')" class="text-gray-700 hover:text-orange-500 font-medium transition flex items-center space-x-2">
+                            <i class="fas fa-utensils text-sm"></i>
+                            <span>Menu</span>
+                        </a>
+                        
+                        <a href="#" onclick="navigateTo('favorites')" class="text-gray-700 hover:text-orange-500 font-medium transition flex items-center space-x-2">
+                            <i class="fas fa-heart text-sm"></i>
+                            <span>Favorites</span>
+                        </a>
+                        
+                        <a href="#" onclick="navigateTo('deals')" class="text-gray-700 hover:text-orange-500 font-medium transition flex items-center space-x-2">
+                            <i class="fas fa-tag text-sm"></i>
+                            <span>Deals</span>
+                        </a>
+                        
+                        <a href="#" onclick="navigateTo('locations')" class="text-gray-700 hover:text-orange-500 font-medium transition flex items-center space-x-2">
+                            <i class="fas fa-store text-sm"></i>
+                            <span>Locations</span>
+                        </a>
+                        
+                        <a href="#" onclick="navigateTo('about')" class="text-gray-700 hover:text-orange-500 font-medium transition flex items-center space-x-2">
+                            <i class="fas fa-info-circle text-sm"></i>
+                            <span>About</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right Section -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search Bar -->
+                    <div class="relative w-64">
+                        <input type="text" id="desktopSearch" placeholder="Search for food..." class="w-full px-4 py-2 pl-10 pr-4 rounded-full border border-gray-300 focus:outline-none focus:border-orange-500 text-sm">
+                        <i class="fas fa-search absolute left-3 top-2.5 text-gray-400 text-sm"></i>
+                    </div>
+                    
+                    <!-- User Actions -->
+                    <div class="flex items-center space-x-3">
+                        <!-- Notifications -->
+                        <button class="relative text-gray-600 hover:text-gray-900 p-2" id="notificationBtn">
+                            <i class="fas fa-bell text-lg"></i>
+                            <span class="absolute top-1 right-1 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">3</span>
+                        </button>
+                        
+                        <!-- User Dropdown -->
+                        <div class="dropdown relative">
+                            <button class="flex items-center space-x-2 hover:bg-gray-100 rounded-lg px-3 py-2 transition">
+                                <img src="images/userimg.png" alt="User" class="w-8 h-8 rounded-full">
+                                <div class="hidden xl:block text-left">
+                                    <p class="text-sm font-medium text-gray-700" id="desktopUserName">user name</p>
+                                    <p class="text-xs text-gray-500">Premium Member</p>
+                                </div>
+                                <i class="fas fa-chevron-down text-xs text-gray-500"></i>
+                            </button>
+                            <div class="dropdown-content absolute top-full right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200">
+                                <div class="px-4 py-3 border-b">
+                                    <p class="text-sm font-medium text-gray-900" id="dropdownUserName">User name</p>
+                                    <p class="text-xs text-gray-500" id="dropdownUserEmail">user@gmail.com</p>
+                                </div>
+                                <a href="#" onclick="navigateTo('profile')" class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-orange-500 transition">
+                                    <i class="fas fa-user mr-2"></i>My Profile
+                                </a>
+                                <a href="#" onclick="navigateTo('orders')" class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-orange-500 transition">
+                                    <i class="fas fa-receipt mr-2"></i>Order History
+                                </a>
+                                <a href="#" onclick="navigateTo('favorites')" class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-orange-500 transition">
+                                    <i class="fas fa-heart mr-2"></i>Favorites
+                                </a>
+                                <a href="#" onclick="navigateTo('settings')" class="block px-4 py-3 text-sm text-gray-700 hover:bg-orange-50 hover:text-orange-500 transition">
+                                    <i class="fas fa-cog mr-2"></i>Settings
+                                </a>
+                                <div class="border-t">
+                                    <a href="#" onclick="logout()" class="block px-4 py-3 text-sm text-red-600 hover:bg-red-50 transition">
+                                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cart Button -->
+                        <button onclick="navigateTo('cart')" class="relative text-gray-600 hover:text-gray-900 p-2">
+                            <i class="fas fa-shopping-cart text-lg"></i>
+                            <span id="desktopCartBadge" class="absolute top-1 right-1 bg-orange-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Header -->
+    <header id="mobileHeader" class="lg:hidden bg-white shadow-sm border-b border-gray-200 sticky top-0 z-30 hidden">
+        <div class="px-3 sm:px-4 py-2 sm:py-3">
+            <div class="flex justify-between items-center">
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="text-gray-600 hover:text-gray-900 p-2">
+                    <i class="fas fa-bars text-lg sm:text-xl"></i>
+                </button>
+                
+                <!-- Mobile Logo -->
+                <div class="text-orange-500 text-lg sm:text-xl font-bold">FoodOrder</div>
+                
+                <!-- Mobile User Actions -->
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <!-- Notifications -->
+                    <button class="relative text-gray-600 hover:text-gray-900 p-2" id="mobileNotificationBtn">
+                        <i class="fas fa-bell text-lg sm:text-xl"></i>
+                        <span class="absolute top-1 right-1 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">3</span>
+                    </button>
+                    
+                    <!-- Cart Button (Mobile) -->
+                    <button onclick="navigateTo('cart')" class="relative text-gray-600 hover:text-gray-900 p-2">
+                        <i class="fas fa-shopping-cart text-lg sm:text-xl"></i>
+                        <span id="mobileCartBadge" class="absolute top-1 right-1 bg-orange-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="homePage" class="page">
+        <!-- Welcome Banner -->
+        <div class="hidden lg:block bg-gradient-to-r from-orange-50 to-red-50 border-b">
+            <div class="container mx-auto px-4 py-3">
+                <div class="flex items-center justify-between">
+                    <h1 class="text-xl font-medium text-gray-800">Hello <span id="welcomeUserName">User</span>, Welcome Back</h1>
+                    <div class="flex items-center space-x-4 text-sm text-gray-600">
+                        <span><i class="fas fa-clock mr-1"></i>Open until 11 PM</span>
+                        <span><i class="fas fa-map-marker-alt mr-1"></i>Nexskill Lahore</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <div class="flex flex-col lg:flex-row gap-3 sm:gap-4 lg:gap-6">
+                <!-- Left Section - Menu -->
+                <div class="flex-1">
+                    <!-- Hero Section -->
+                    <div class="bg-gradient-to-r from-orange-400 to-red-500 rounded-lg p-3 sm:p-4 lg:p-6 mb-3 sm:mb-4 lg:mb-6 text-white fade-in">
+                        <h2 class="text-sm sm:text-base lg:text-xl xl:text-2xl font-bold mb-1">Make Your First Order and Get 50% Off</h2>
+                        <p class="text-xs sm:text-sm lg:text-lg mb-3">Use code: FIRST50</p>
+                        <button onclick="applyPromoCode('FIRST50')" class="bg-white text-orange-500 px-4 py-2 rounded-lg font-medium hover:bg-gray-100 transition text-sm">
+                            Apply Code
+                        </button>
+                    </div>
+
+                    <!-- Featured Categories -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-bold mb-4">Featured Categories</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div onclick="navigateTo('menu')" class="bg-white rounded-lg p-4 text-center cursor-pointer hover:shadow-lg transition">
+                                <div class="text-3xl mb-2">🍕</div>
+                                <p class="font-medium">Pizza</p>
+                            </div>
+                            <div onclick="navigateTo('menu')" class="bg-white rounded-lg p-4 text-center cursor-pointer hover:shadow-lg transition">
+                                <div class="text-3xl mb-2">🍔</div>
+                                <p class="font-medium">Burgers</p>
+                            </div>
+                            <div onclick="navigateTo('menu')" class="bg-white rounded-lg p-4 text-center cursor-pointer hover:shadow-lg transition">
+                                <div class="text-3xl mb-2">🍟</div>
+                                <p class="font-medium">Fries</p>
+                            </div>
+                            <div onclick="navigateTo('menu')" class="bg-white rounded-lg p-4 text-center cursor-pointer hover:shadow-lg transition">
+                                <div class="text-3xl mb-2">🥤</div>
+                                <p class="font-medium">Drinks</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Popular Items -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-bold mb-4">Popular Items</h3>
+                        <div id="popularItems" class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
+                            <!-- Popular items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Section - Cart (Desktop) -->
+                <div class="hidden lg:block w-80 xl:w-96">
+                    <div class="bg-white rounded-lg shadow-sm p-4 lg:p-6 sticky top-24">
+                        <h2 class="text-lg lg:text-xl font-bold mb-3 lg:mb-4 text-gray-800">Your Order</h2>
+                        
+                        <div id="cartItems" class="space-y-2 lg:space-y-3 mb-4 lg:mb-6 max-h-[400px] overflow-y-auto">
+                            <!-- Cart items will be dynamically loaded here -->
+                        </div>
+                        
+                        <div class="border-t pt-3 lg:pt-4 mb-4 lg:mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-gray-600 text-sm">Subtotal</span>
+                                <span id="subtotal" class="font-medium text-sm">$0.00</span>
+                            </div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-gray-600 text-sm">Tax (10%)</span>
+                                <span id="tax" class="font-medium text-sm">$0.00</span>
+                            </div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-gray-600 text-sm">Delivery Fee</span>
+                                <span id="delivery" class="font-medium text-sm">$2.99</span>
+                            </div>
+                            <div class="flex justify-between items-center text-base lg:text-lg font-bold">
+                                <span>Total</span>
+                                <span id="total">$0.00</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="navigateTo('checkout')" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 lg:py-3 rounded-lg transition duration-200 text-sm">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU PAGE -->
+    <div id="menuPage" class="page">
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <!-- Category Tabs -->
+            <div class="bg-white rounded-lg shadow-sm p-2 sm:p-3 lg:p-4 mb-3 sm:mb-4 lg:mb-6">
+                <div class="flex space-x-1 sm:space-x-2 overflow-x-auto scrollbar-hide">
+                    <button class="category-btn active px-3 sm:px-4 lg:px-6 py-1.5 sm:py-2 rounded-full font-medium whitespace-nowrap text-xs sm:text-sm lg:text-base" data-category="pizza">Pizza</button>
+                    <button class="category-btn px-3 sm:px-4 lg:px-6 py-1.5 sm:py-2 rounded-full font-medium bg-gray-100 hover:bg-gray-200 whitespace-nowrap text-xs sm:text-sm lg:text-base" data-category="burger">Burger</button>
+                    <button class="category-btn px-3 sm:px-4 lg:px-6 py-1.5 sm:py-2 rounded-full font-medium bg-gray-100 hover:bg-gray-200 whitespace-nowrap text-xs sm:text-sm lg:text-base" data-category="fries">Fries</button>
+                    <button class="category-btn px-3 sm:px-4 lg:px-6 py-1.5 sm:py-2 rounded-full font-medium bg-gray-100 hover:bg-gray-200 whitespace-nowrap text-xs sm:text-sm lg:text-base" data-category="pack">Pack</button>
+                    <button class="category-btn px-3 sm:px-4 lg:px-6 py-1.5 sm:py-2 rounded-full font-medium bg-gray-100 hover:bg-gray-200 whitespace-nowrap text-xs sm:text-sm lg:text-base" data-category="drinks">Drinks</button>
+                </div>
+            </div>
+
+            <!-- Food Items Grid -->
+            <div id="foodItems" class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
+                <!-- Food items will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FAVORITES PAGE -->
+    <div id="favoritesPage" class="page">
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h1 class="text-2xl font-bold">My Favorites</h1>
+                    <button onclick="clearAllFavorites()" class="text-red-500 hover:text-red-600 text-sm">
+                        <i class="fas fa-trash mr-1"></i>Clear All
+                    </button>
+                </div>
+                
+                <div id="favoriteItems" class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
+                    <!-- Favorite items will be loaded here -->
+                </div>
+                
+                <div id="noFavorites" class="hidden text-center py-12">
+                    <i class="fas fa-heart text-6xl text-gray-300 mb-4"></i>
+                    <h3 class="text-xl font-semibold text-gray-600 mb-2">No Favorites Yet</h3>
+                    <p class="text-gray-500 mb-6">Start adding your favorite items to see them here!</p>
+                    <button onclick="navigateTo('menu')" class="bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-6 rounded-lg transition">
+                        Browse Menu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS PAGE -->
+    <div id="settingsPage" class="page">
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-2xl font-bold mb-6">Settings</h1>
+                
+                <!-- Account Settings -->
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                    <h2 class="text-lg font-bold mb-4">Account Settings</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-medium">Email Notifications</h3>
+                                <p class="text-sm text-gray-500">Receive order updates and promotions</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-medium">Push Notifications</h3>
+                                <p class="text-sm text-gray-500">Get instant updates on your device</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="pushNotifications" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-medium">SMS Notifications</h3>
+                                <p class="text-sm text-gray-500">Receive text messages for orders</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="smsNotifications">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Privacy Settings -->
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                    <h2 class="text-lg font-bold mb-4">Privacy Settings</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-medium">Profile Visibility</h3>
+                                <p class="text-sm text-gray-500">Make your profile visible to others</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="profileVisibility">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-medium">Order History</h3>
+                                <p class="text-sm text-gray-500">Keep track of your past orders</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="orderHistory" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-medium">Location Services</h3>
+                                <p class="text-sm text-gray-500">Allow app to access your location</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="locationServices" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Preferences -->
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                    <h2 class="text-lg font-bold mb-4">Preferences</h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Language</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                <option>English</option>
+                                <option>Spanish</option>
+                                <option>French</option>
+                                <option>German</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Currency</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                <option>USD ($)</option>
+                                <option>EUR (€)</option>
+                                <option>GBP (£)</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Theme</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                <option>Light</option>
+                                <option>Dark</option>
+                                <option>Auto</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security -->
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                    <h2 class="text-lg font-bold mb-4">Security</h2>
+                    
+                    <div class="space-y-4">
+                        <button class="w-full text-left px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="font-medium">Change Password</h3>
+                                    <p class="text-sm text-gray-500">Update your password</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </div>
+                        </button>
+                        
+                        <button class="w-full text-left px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="font-medium">Two-Factor Authentication</h3>
+                                    <p class="text-sm text-gray-500">Add an extra layer of security</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </div>
+                        </button>
+                        
+                        <button class="w-full text-left px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="font-medium">Login Activity</h3>
+                                    <p class="text-sm text-gray-500">View your recent login history</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Danger Zone -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h2 class="text-lg font-bold mb-4 text-red-600">Danger Zone</h2>
+                    
+                    <div class="space-y-4">
+                        <button onclick="clearCache()" class="w-full text-left px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="font-medium">Clear Cache</h3>
+                                    <p class="text-sm text-gray-500">Clear temporary data and cache</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </div>
+                        </button>
+                        
+                        <button onclick="deleteAccount()" class="w-full text-left px-4 py-3 border border-red-300 rounded-lg hover:bg-red-50 transition">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="font-medium text-red-600">Delete Account</h3>
+                                    <p class="text-sm text-gray-500">Permanently delete your account</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-red-400"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <button onclick="saveSettings()" class="bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-6 rounded-lg transition">
+                        Save Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL PAGE -->
+    <div id="productDetailPage" class="page">
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <div class="max-w-6xl mx-auto">
+                <button onclick="navigateTo('menu')" class="mb-4 text-orange-500 hover:text-orange-600">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Menu
+                </button>
+                
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Product Image -->
+                        <div class="p-6">
+                            <img id="productImage" src="" alt="" class="w-full h-64 lg:h-96 object-cover rounded-lg">
+                        </div>
+                        
+                        <!-- Product Info -->
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <h2 id="productName" class="text-2xl font-bold"></h2>
+                                <button id="favoriteBtn" onclick="toggleFavorite()" class="text-2xl text-gray-400 hover:text-red-500 transition">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center mb-4">
+                                <div id="productRating" class="star-rating mr-2"></div>
+                                <span id="productReviews" class="text-gray-500"></span>
+                            </div>
+                            <p id="productDescription" class="text-gray-600 mb-4"></p>
+                            <div class="flex items-center mb-4">
+                                <span id="productPrice" class="text-3xl font-bold text-orange-500 mr-4"></span>
+                                <span id="productTime" class="text-gray-500"></span>
+                            </div>
+                            
+                            <!-- Customization Options -->
+                            <div class="mb-6">
+                                <h3 class="font-bold mb-3">Customize Your Order</h3>
+                                <div class="space-y-3">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Size</label>
+                                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                            <option>Small</option>
+                                            <option>Medium</option>
+                                            <option>Large</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Extra Toppings</label>
+                                        <div class="space-y-2">
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="mr-2">
+                                                <span>Extra Cheese (+$2)</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="mr-2">
+                                                <span>Extra Meat (+$3)</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="mr-2">
+                                                <span>Extra Veggies (+$1)</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Quantity and Add to Cart -->
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center border border-gray-300 rounded-lg">
+                                    <button onclick="decreaseQuantity()" class="px-3 py-2 hover:bg-gray-100">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <span id="productQuantity" class="px-4 py-2">1</span>
+                                    <button onclick="increaseQuantity()" class="px-3 py-2 hover:bg-gray-100">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                <button onclick="addToCartFromDetail()" class="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART PAGE -->
+    <div id="cartPage" class="page">
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="text-2xl font-bold mb-6">Your Cart</h1>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Cart Items -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <div id="cartPageItems" class="space-y-4">
+                                <!-- Cart items will be loaded here -->
+                            </div>
+                            
+                            <div class="mt-6 pt-6 border-t">
+                                <a href="#" onclick="navigateTo('menu')" class="text-orange-500 hover:text-orange-600">
+                                    <i class="fas fa-arrow-left mr-2"></i>Continue Shopping
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Summary -->
+                    <div>
+                        <div class="bg-white rounded-lg shadow-sm p-6 sticky top-24">
+                            <h2 class="text-lg font-bold mb-4">Order Summary</h2>
+                            
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between">
+                                    <span>Subtotal</span>
+                                    <span id="cartSubtotal">$0.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Tax (10%)</span>
+                                    <span id="cartTax">$0.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Delivery Fee</span>
+                                    <span id="cartDelivery">$2.99</span>
+                                </div>
+                                <div class="flex justify-between font-bold text-lg">
+                                    <span>Total</span>
+                                    <span id="cartTotal">$0.00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <input type="text" placeholder="Promo Code" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                            </div>
+                            
+                            <button onclick="navigateTo('checkout')" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition">
+                                Proceed to Checkout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT PAGE -->
+    <div id="checkoutPage" class="page">
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="text-2xl font-bold mb-6">Checkout</h1>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Checkout Form -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                            <h2 class="text-lg font-bold mb-4">Delivery Information</h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">First Name</label>
+                                    <input type="text" id="checkoutFirstName" value="First Name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Last Name</label>
+                                    <input type="text" id="checkoutLastName" value="Last Name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium mb-2">Address</label>
+                                    <input type="text" id="checkoutAddress" value="Nexskill Lahore" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">City</label>
+                                    <input type="text" id="checkoutCity" value="Lahore" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">ZIP Code</label>
+                                    <input type="text" id="checkoutZip" value="000000" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium mb-2">Phone</label>
+                                    <input type="tel" id="checkoutPhone" value="+923000000000" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                            <h2 class="text-lg font-bold mb-4">Payment Method</h2>
+                            
+                            <div class="space-y-3">
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                                    <input type="radio" name="payment" checked class="mr-3">
+                                    <i class="fas fa-credit-card mr-2"></i>
+                                    <span>Credit/Debit Card</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                                    <input type="radio" name="payment" class="mr-3">
+                                    <i class="fab fa-paypal mr-2"></i>
+                                    <span>PayPal</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                                    <input type="radio" name="payment" class="mr-3">
+                                    <i class="fas fa-money-bill-wave mr-2"></i>
+                                    <span>Cash on Delivery</span>
+                                </label>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <input type="text" placeholder="Card Number" value="4242 4242 4242 4242" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500 mb-3">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <input type="text" placeholder="MM/YY" value="12/25" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                    <input type="text" placeholder="CVV" value="123" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Summary -->
+                    <div>
+                        <div class="bg-white rounded-lg shadow-sm p-6 sticky top-24">
+                            <h2 class="text-lg font-bold mb-4">Order Summary</h2>
+                            
+                            <div id="checkoutOrderItems" class="space-y-2 mb-4">
+                                <!-- Order items will be loaded here -->
+                            </div>
+                            
+                            <div class="border-t pt-4 space-y-2 mb-4">
+                                <div class="flex justify-between">
+                                    <span>Subtotal</span>
+                                    <span id="checkoutSubtotal">$0.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Tax (10%)</span>
+                                    <span id="checkoutTax">$0.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Delivery Fee</span>
+                                    <span id="checkoutDelivery">$2.99</span>
+                                </div>
+                                <div class="flex justify-between font-bold text-lg">
+                                    <span>Total</span>
+                                    <span id="checkoutTotal">$0.00</span>
+                                </div>
+                            </div>
+                            
+                            <button onclick="placeOrder()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition">
+                                Place Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER CONFIRMATION PAGE -->
+    <div id="orderConfirmationPage" class="page">
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-sm p-8 text-center">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-check text-green-500 text-3xl"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold mb-2">Order Confirmed!</h1>
+                    <p class="text-gray-600 mb-6">Your order has been successfully placed.</p>
+                    
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6 text-left">
+                        <h2 class="font-bold mb-4">Order Details</h2>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span>Order Number:</span>
+                                <span id="orderNumber" class="font-medium">#12345</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Estimated Delivery:</span>
+                                <span class="font-medium">30-40 minutes</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Total Amount:</span>
+                                <span id="confirmationTotal" class="font-medium">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="navigateTo('orders')" class="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-medium rounded-lg transition">
+                            Track Order
+                        </button>
+                        <button onclick="navigateTo('home')" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium rounded-lg transition">
+                            Back to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDERS PAGE -->
+    <div id="ordersPage" class="page">
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="text-2xl font-bold mb-6">My Orders</h1>
+                
+                <div class="bg-white rounded-lg shadow-sm">
+                    <div class="p-4 border-b">
+                        <div class="flex space-x-4">
+                            <button class="px-4 py-2 bg-orange-500 text-white rounded-lg">Active Orders</button>
+                            <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Past Orders</button>
+                        </div>
+                    </div>
+                    
+                    <div id="ordersList" class="p-4 space-y-4">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div id="profilePage" class="page">
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-2xl font-bold mb-6">My Profile</h1>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Profile Info -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-lg shadow-sm p-6 text-center">
+                            <img src="https://picsum.photos/seed/avatar/150/150.jpg" alt="Profile" class="w-32 h-32 rounded-full mx-auto mb-4">
+                            <h2 class="text-xl font-bold mb-2" id="profileName">user</h2>
+                            <p class="text-gray-600 mb-4" id="profileEmail">user@gmail.com</p>
+                            <span class="inline-block bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm">Premium Member</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Details -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <h3 class="text-lg font-bold mb-4">Personal Information</h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">First Name</label>
+                                    <input type="text" id="profileFirstName" value="First Name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Last Name</label>
+                                    <input type="text" id="profileLastName" value="Last Nam" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Email</label>
+                                    <input type="email" id="profileEmailInput" value="user@gmail.com" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Phone</label>
+                                    <input type="tel" id="profilePhone" value="+923000000000" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500">
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6">
+                                <h3 class="text-lg font-bold mb-4">Delivery Addresses</h3>
+                                <div class="space-y-3">
+                                    <div class="p-3 border border-gray-300 rounded-lg">
+                                        <div class="flex justify-between items-start">
+                                            <div>
+                                                <p class="font-medium">Home</p>
+                                                <p class="text-sm text-gray-600">Nexskill Lahore</p>
+                                            </div>
+                                            <button class="text-orange-500 hover:text-orange-600">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button onclick="updateProfile()" class="mt-6 bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-6 rounded-lg transition">
+                                Save Changes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOCATIONS PAGE -->
+    <div id="locationsPage" class="page">
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="text-2xl font-bold mb-6">Our Locations</h1>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Map -->
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="map-placeholder h-96 rounded-lg flex items-center justify-center text-white">
+                            <div class="text-center">
+                                <i class="fas fa-map-marked-alt text-6xl mb-4"></i>
+                                <p class="text-xl">Interactive Map</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Locations List -->
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <h3 class="font-bold mb-2">Downtown Restaurant</h3>
+                            <p class="text-gray-600 mb-2">Nexskill Lahore</p>
+                            <p class="text-sm text-gray-500 mb-3">Open: 11:00 AM - 11:00 PM</p>
+                            <div class="flex space-x-4">
+                                <button class="text-orange-500 hover:text-orange-600">
+                                    <i class="fas fa-phone mr-1"></i>Call
+                                </button>
+                                <button class="text-orange-500 hover:text-orange-600">
+                                    <i class="fas fa-directions mr-1"></i>Directions
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <h3 class="font-bold mb-2">Uptown Restaurant</h3>
+                            <p class="text-gray-600 mb-2">Nexskill Lahore</p>
+                            <p class="text-sm text-gray-500 mb-3">Open: 11:00 AM - 10:00 PM</p>
+                            <div class="flex space-x-4">
+                                <button class="text-orange-500 hover:text-orange-600">
+                                    <i class="fas fa-phone mr-1"></i>Call
+                                </button>
+                                <button class="text-orange-500 hover:text-orange-600">
+                                    <i class="fas fa-directions mr-1"></i>Directions
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEALS PAGE -->
+    <div id="dealsPage" class="page">
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="text-2xl font-bold mb-6">Special Deals & Offers</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                        <div class="bg-gradient-to-r from-orange-400 to-red-500 p-4 text-white">
+                            <h3 class="text-xl font-bold">50% OFF First Order</h3>
+                            <p class="text-sm">New customers only</p>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-600 mb-4">Get 50% off on your first order with us!</p>
+                            <button class="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 rounded-lg transition">
+                                Use Code: FIRST50
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-400 to-pink-500 p-4 text-white">
+                            <h3 class="text-xl font-bold">Buy 1 Get 1 Free</h3>
+                            <p class="text-sm">Every Tuesday</p>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-600 mb-4">Buy one pizza and get another absolutely free!</p>
+                            <button class="w-full bg-purple-500 hover:bg-purple-600 text-white font-medium py-2 rounded-lg transition">
+                                Claim Offer
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                        <div class="bg-gradient-to-r from-green-400 to-blue-500 p-4 text-white">
+                            <h3 class="text-xl font-bold">Free Delivery</h3>
+                            <p class="text-sm">Orders over $30</p>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-600 mb-4">Get free delivery on all orders above $30.</p>
+                            <button class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 rounded-lg transition">
+                                Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="aboutPage" class="page">
+        <div class="px-3 sm:px-4 py-3 sm:py-4 lg:py-6">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-3xl font-bold mb-6">About FoodOrder</h1>
+                
+                <div class="bg-white rounded-lg shadow-sm p-8">
+                    <div class="prose max-w-none">
+                        <p class="text-lg text-gray-600 mb-6">
+                            Welcome to FoodOrder, your premier destination for delicious food delivered right to your doorstep. 
+                            We're passionate about bringing you the best culinary experiences from top restaurants in your area.
+                        </p>
+                        
+                        <h2 class="text-2xl font-bold mb-4">Our Mission</h2>
+                        <p class="text-gray-600 mb-6">
+                            To connect food lovers with their favorite restaurants, making quality meals accessible to everyone, 
+                            anywhere, anytime.
+                        </p>
+                        
+                        <h2 class="text-2xl font-bold mb-4">Why Choose Us?</h2>
+                        <ul class="list-disc pl-6 space-y-2 text-gray-600 mb-6">
+                            <li>Wide selection of restaurants and cuisines</li>
+                            <li>Fast and reliable delivery</li>
+                            <li>Easy-to-use mobile app and website</li>
+                            <li>Secure payment options</li>
+                            <li>24/7 customer support</li>
+                        </ul>
+                        
+                        <h2 class="text-2xl font-bold mb-4">Contact Us</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <i class="fas fa-phone text-orange-500 text-2xl mb-2"></i>
+                                <p class="font-medium">Phone</p>
+                                <p class="text-gray-600">+923000000000</p>
+                            </div>
+                            <div>
+                                <i class="fas fa-envelope text-orange-500 text-2xl mb-2"></i>
+                                <p class="font-medium">Email</p>
+                                <p class="text-gray-600">user@gmail.com</p>
+                            </div>
+                            <div>
+                                <i class="fas fa-map-marker-alt text-orange-500 text-2xl mb-2"></i>
+                                <p class="font-medium">Address</p>
+                                <p class="text-gray-600">Nexskill Lahore</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ <script src="js/script.js">
+    </script>
+</body>
+</html>
